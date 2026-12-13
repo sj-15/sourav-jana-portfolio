@@ -83,7 +83,7 @@ function App() {
   }, [])
 
   const filters: Filter[] = ['All', 'Backend & APIs', 'Mobile', 'Algorithms']
-  const projects = resume.projects.filter(project => filter === 'All' || project.filters.includes(filter))
+  const projects = resume.projects.filter(project => filter === 'All' || project.filters.some(category => category === filter))
   const closeMenu = () => setMenuOpen(false)
 
   return <div className={light ? 'app light' : 'app'}>
@@ -130,7 +130,7 @@ function App() {
 
       <section className="section shell" id="projects" data-reveal>
         <SectionHeading index="02" eyebrow="SELECTED WORK" title="Projects & architecture" description="A closer look at the problems, implementation choices, and outcomes behind selected work." />
-        <div className="filter-row" role="group" aria-label="Filter projects">{filters.map(item => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}<span>{item === 'All' ? resume.projects.length : resume.projects.filter(p => p.filters.includes(item)).length}</span></button>)}</div>
+        <div className="filter-row" role="group" aria-label="Filter projects">{filters.map(item => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}<span>{item === 'All' ? resume.projects.length : resume.projects.filter(p => p.filters.some(category => category === item)).length}</span></button>)}</div>
         <div className="projects-grid">{projects.map(project => <ProjectCard key={project.id} project={project} />)}</div>
         <p className="section-footnote mono">PROJECT DATA / AS DOCUMENTED IN RESUME</p>
       </section>

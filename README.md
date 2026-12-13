@@ -26,6 +26,10 @@ npm run dev
 
 Vite prints the local development URL in the terminal.
 
+## Deployment
+
+The site is published with GitHub Pages at <https://sj-15.github.io/sourav-jana-portfolio/>. A GitHub Actions workflow builds and deploys the site whenever a change is pushed to `master`; it can also be started manually from the Actions tab.
+
 ## Build and preview
 
 ```bash
